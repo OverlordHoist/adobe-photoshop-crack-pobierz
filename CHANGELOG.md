@@ -1,15 +1,15 @@
-# Zmiany
+# Changelog
 
-## 26.4 — 2026-11-28
-- odświeżony instalator offline
-- wycięty stub telemetrii z pakietu
-- nowe paczki czcionek, presetów i wtyczek
-- poprawiona podmiana plików licencyjnych pod 26.4
+## 27.1 — 2026-11-28
+- installer rebuilt for 27.1
+- telemetry stub dropped
+- neural filter model cache refreshed
+- brush, gradient and pattern sets updated
 
-## 26.3 — 2026-10-19
-- instalator przepakowany pod aktualny build
-- poprawki pod GPU nowsze niż 2025
+## 27.0 — 2026-10-10
+- first 27.x build
+- activation screen removed from the first launch
+- Camera Raw bundled pre-patched
 
-## 26.2 — 2026-09-07
-- pierwszy build 26.x
-- usunięty ekran logowania z pierwszego uruchomienia
+## 26.6 — 2026-08-21
+- maintenance repack, no functional change
