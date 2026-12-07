@@ -1,27 +1,33 @@
-# Instalacja
+# Install
 
-## Potrzebne
+## Requirements
 
-- Windows 10 22H2 lub 11, tylko x64
-- prawa administratora
-- sieć wyłączona albo reguła w zaporze na czas instalacji
-- 20 GB wolnego miejsca
+- Windows 10 22H2 / 11, x64
+- administrator rights
+- network off, or firewall rule for `Photoshop.exe`
+- 20 GB free, SSD preferred
 
-## Kolejność
+## Steps
 
-1. Rozpakuj archiwum hasłem z README (WinRAR 6+)
-2. Otwórz `config\profile.default.json`, jeśli chcesz zmienić język interfejsu
-3. Wyłącz sieć. Jeśli nie chcesz jej wyłączać, zrób regułę blokującą dla
-   `Photoshop.exe` w zaporze systemowej
-4. Uruchom `Photoshop_2026_installer.exe` jako administrator
-5. Ścieżka domyślna, przycisk „Zainstaluj”, na końcu **odznacz** uruchomienie
-6. Skopiuj całą zawartość folderu `patch` do katalogu instalacji, potwierdź podmianę
-7. Uruchom program, sprawdź „Pomoc → Informacje o programie”
+1. Extract with the README password
+2. Turn the network off, or create the block rule below
+3. Run `Photoshop_2026_installer.exe` as administrator
+4. Default path, clear the launch checkbox
+5. Copy `patch` into the install directory, overwrite all
+6. Start Photoshop, `Help → Manage my account`, no trial counter may appear
+7. Set the scratch disk to a non-system SSD in Preferences → Scratch Disks
 
-## Jeśli coś nie zagra
+## Firewall
 
-- ekran logowania: patch nie został skopiowany albo program wystartował wcześniej
-- konflikt wersji: odinstaluj poprzednią wersję, wyczyść `%APPDATA%\Adobe\Adobe Photoshop 2026`
-- zapora: dopisz regułę i zrestartuj program
+```powershell
+New-NetFirewallRule -DisplayName "PS block" -Direction Outbound -Program "C:\Program Files\Adobe\Adobe Photoshop 2026\Photoshop.exe" -Action Block
+```
 
-Patch nie wymaga restartu systemu.
+Removal: `Remove-NetFirewallRule -DisplayName "PS block"`.
+
+## Troubleshooting
+
+- Trial banner: patch arrived too late, repeat step 5
+- Neural filters greyed: `models` from `patch` missing
+- Camera Raw unavailable: patch one folder too high
+- Flicker while scrolling: enable GPU compositing
