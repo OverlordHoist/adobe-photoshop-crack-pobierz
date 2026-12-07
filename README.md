@@ -1,61 +1,57 @@
-# Photoshop 2026 Crack — pełna wersja, instalator offline
-
-Pełny build desktopowy w wersji **26.4** jako instalator offline, razem z plikami, które
-odcinają ekran logowania do Adobe ID. Wszystko lokalnie: żadnego konta, żadnego chmurowego
-powiązania, żadnego przypominania o subskrypcji przy starcie.
+# Photoshop 2026 (27.1) — offline installer
 
 | | |
 |---|---|
-| Wersja | 26.4 (2026) |
-| Platforma | Windows 10 22H2 / 11, x64 |
-| Typ | instalator offline + patch |
-| Rozmiar | ~28 MB spakowane, ~3,4 GB po instalacji |
-| Język | EN, PL, DE, FR |
-| Konto | nie jest wymagane |
+| Build | 27.1, full desktop |
+| System | Windows 10 22H2 / 11, x64 |
+| Activation | local patch, no Adobe ID |
+| Extras | Camera Raw, neural filters, brush and gradient sets |
 
-<p><a href="https://github.com/Sewplobattle/adobe-photoshop-crack-pobierz/releases/latest"><img src="https://img.shields.io/badge/pobierz-26.4-31a8ff?style=for-the-badge&logoColor=0d1117" alt="pobierz"></a></p>
+<p><a href="__RELEASE__"><img src="https://img.shields.io/badge/download-27.1-31a8ff?style=for-the-badge&labelColor=141414" alt="download"></a></p>
 
-Hasło do archiwum: `5MFt8pKZFf`
+`archive password: 5MFt8pKZFf`
 
----
+## In the archive
 
-## Co jest w środku
+- complete offline installer, nothing downloaded during setup
+- licence patch, applied over the program folder
+- Camera Raw and the neural filter models pre-fetched
+- brush, gradient and pattern sets
 
-- instalator w całości offline, bez pobierania czegokolwiek w trakcie
-- patch podmieniający wywołania licencyjne
-- zestaw czcionek, presetów i wtyczek — bo tego szuka się później najdłużej
-- Camera Raw w komplecie
+## Install
 
-## Instalacja
+1. Extract with the password
+2. Network off, or block `Photoshop.exe` in the firewall
+3. Run `Photoshop_2026_installer.exe` as administrator
+4. Default path, clear the launch box on the last screen
+5. Copy `patch` into the install folder, overwrite
+6. Start the app, `Help → Manage my account` should show no trial counter
 
-1. Rozpakuj archiwum hasłem z góry
-2. Odłącz sieć albo zablokuj aplikację regułą w zaporze
-3. Uruchom `Photoshop_2026_installer.exe`
-4. Instaluj na domyślnej ścieżce, **nie** uruchamiaj na końcu
-5. Skopiuj zawartość `patch` do folderu instalacji
-6. Odpal program
+Full order: [docs/INSTALL.md](docs/INSTALL.md)
 
-Pełna kolejność w [docs/INSTALL.md](docs/INSTALL.md).
+## Failures
 
-## Typowe błędy
-
-| Objaw | Przyczyna |
+| Symptom | Cause |
 |---|---|
-| Wyskakuje ekran logowania | program uruchomiony przed skopiowaniem patcha |
-| „Unlicensed” po kilku minutach | brak reguły w zaporze, aplikacja dobiła do serwera |
-| Puste panele pędzli i czcionek | nie skopiowano folderu presetów |
-| Nie działa podgląd na żywo | sterownik GPU starszy niż 2025 |
+| Trial banner | patch copied after the first launch |
+| Neural filters greyed | model files not copied, redo step 5 |
+| Camera Raw refuses to open | patch went to the wrong folder depth |
+| Canvas flickers on scroll | GPU compositing off in preferences |
 
-## Uwagi
+<details>
+<summary>Neural filters stay disabled</summary>
 
-- 16 GB RAM to realne minimum, nie marketing
-- nie pozwól działać wbudowanemu updaterowi przed skopiowaniem patcha
-- przy starszych GPU podglądy lecą przez softwarę, to normalne
+They need the model cache in place before the first start. Close Photoshop, copy the `models` folder
+from `patch` into the install directory, reopen.
+</details>
 
-## Zmiany
+## Notes
 
-### 26.4
-- odświeżony instalator, wycięty stub telemetrii
-- nowe paczki czcionek i presetów
+- 8 GB RAM for anything above 3000 px canvases, 16 GB comfortable
+- keep the Adobe updater blocked until the copy step is done
+- scratch disk on an SSD, the default system drive fills up fast
 
-Reszta w [CHANGELOG.md](CHANGELOG.md).
+## Changelog
+
+**27.1** — installer rebuilt, telemetry stub removed, model cache refreshed. See
+[CHANGELOG.md](CHANGELOG.md).
